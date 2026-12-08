@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --font-inter: 'Inter';
+  --font-jetbrains: 'JetBrains Mono';
+  --radius: 0.875rem;
+  --background: hsl(220 30% 98%);
+  --foreground: hsl(228 33% 8%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(228 33% 8%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(228 33% 8%);
+  --primary: hsl(224 88% 56%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(220 22% 94%);
+  --secondary-foreground: hsl(228 33% 12%);
+  --muted: hsl(220 22% 94%);
+  --muted-foreground: hsl(225 10% 40%);
+  --accent: hsl(220 22% 94%);
+  --accent-foreground: hsl(228 33% 12%);
+  --success: hsl(152 65% 30%);
+  --destructive: hsl(0 72% 50%);
+  --border: hsl(220 16% 88%);
+  --input: hsl(220 16% 88%);
+  --ring: hsl(224 88% 56%);
+  --grid-line: hsl(228 30% 20% / 0.06);
+  --glow: hsl(224 100% 62% / 0.12);
+}
+
+.dark {
+  --background: hsl(228 33% 4%);
+  --foreground: hsl(220 20% 96%);
+  --card: hsl(228 28% 7%);
+  --card-foreground: hsl(220 20% 96%);
+  --popover: hsl(228 28% 7%);
+  --popover-foreground: hsl(220 20% 96%);
+  --primary: hsl(224 100% 68%);
+  --primary-foreground: hsl(228 33% 6%);
+  --secondary: hsl(228 22% 11%);
+  --secondary-foreground: hsl(220 20% 96%);
+  --muted: hsl(228 22% 11%);
+  --muted-foreground: hsl(222 12% 62%);
+  --accent: hsl(228 22% 11%);
+  --accent-foreground: hsl(220 20% 96%);
+  --success: hsl(152 60% 52%);
+  --destructive: hsl(0 72% 60%);
+  --border: hsl(228 18% 14%);
+  --input: hsl(228 18% 14%);
+  --ring: hsl(224 100% 68%);
+  --grid-line: hsl(220 30% 90% / 0.035);
+  --glow: hsl(224 100% 62% / 0.16);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+}
+
+/* Page-wide pointer glow, driven by --cx / --cy set in CursorEffects */
+.pointer-glow {
+  background: radial-gradient(600px circle at var(--cx, 20%) var(--cy, 10%), var(--glow), transparent 60%);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary), color-mix(in oklab, var(--primary) 55%, var(--foreground)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 220% 100%;
+  animation: gradient-pan 12s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-pan {
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.page-enter {
+  animation: page-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes orb-drift {
+  to {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+}
+
+.orb-drift {
+  animation: orb-drift 18s ease-in-out infinite alternate;
+}
+
+.orb-drift-slow {
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes float-soft {
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.float-soft-delayed {
+  animation-delay: -3.5s;
+  animation-duration: 9s;
+}
+
+/* Card spotlight: --mx / --my are set on pointer move */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--primary) 12%, transparent), transparent 55%);
+  pointer-events: none;
+}
+.spotlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--primary) 70%, transparent), transparent 60%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee var(--duration, 40s) linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.lightbox-image {
+  animation: lightbox-in 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track,
+  .caret,
+  .lightbox-image,
+  .text-gradient,
+  .orb-drift,
+  .float-soft,
+  .page-enter {
+    animation: none;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.bar-fill {
+  transform-origin: left;
+  animation: bar-grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    animation: none;
+  }
+}

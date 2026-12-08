@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Local source material (personal documents, raw brief) - not part of the site build
+/Docs
+/data
