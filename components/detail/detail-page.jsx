@@ -8,6 +8,7 @@ import { Gallery } from '@/components/detail/gallery';
 
 export function DetailPage({ item, next }) {
   const { detail } = item;
+  const imageContain = (item.detailImageFit || item.imageFit) === 'contain';
   const backHref = `/#${item.kind}`;
   const backLabel = item.kind === 'research' ? 'Back to research' : 'Back to case studies';
 
@@ -81,7 +82,7 @@ export function DetailPage({ item, next }) {
         <Reveal delay={220} className="mt-10">
           <div
             className={`relative aspect-[16/9] overflow-hidden rounded-3xl border border-border shadow-xl shadow-primary/5 ${
-              item.imageFit === 'contain' ? 'bg-white' : 'bg-muted'
+              imageContain ? 'bg-white' : 'bg-muted'
             }`}
           >
             <Image
@@ -90,7 +91,7 @@ export function DetailPage({ item, next }) {
               fill
               priority
               sizes="(min-width: 1024px) 56rem, 100vw"
-              className={item.imageFit === 'contain' ? 'object-contain p-2 md:p-4' : 'object-cover'}
+              className={imageContain ? 'object-contain p-2 md:p-4' : 'object-cover'}
             />
           </div>
         </Reveal>
