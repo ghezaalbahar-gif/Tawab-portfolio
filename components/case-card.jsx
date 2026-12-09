@@ -8,7 +8,7 @@ export function CaseCard({ item, priority, wide }) {
   const href = `/${item.kind}/${item.slug}`;
   const label = item.number ?? (item.kind === 'research' ? 'RESEARCH' : 'CASE STUDY');
   const tags = item.tags.slice(0, 4);
-  const contain = item.imageFit === 'contain';
+  const contain = (item.cardImageFit || item.imageFit) === 'contain';
 
   return (
     <SpotlightCard className="group h-full overflow-hidden">

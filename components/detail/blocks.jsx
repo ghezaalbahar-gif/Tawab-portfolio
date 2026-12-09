@@ -82,6 +82,13 @@ export function DetailBlock({ block }) {
       return (
         <div>
           {block.title && <H>{block.title}</H>}
+          {block.image && (
+            <Image
+              src={block.image}
+              alt={block.imageAlt || ''}
+              className="mb-5 w-full rounded-2xl border border-border bg-white"
+            />
+          )}
           <Paras text={block.intro} />
           <dl className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-card">
             {block.items.map((definition) => (
@@ -209,23 +216,23 @@ export function DetailBlock({ block }) {
           {block.title && <H>{block.title}</H>}
           <SpotlightCard tilt={false} className="flex flex-col gap-5 p-6 sm:flex-row">
             {block.cover && (
-              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-lg border border-border">
+              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-lg border border-border bg-muted sm:h-auto sm:w-36 sm:self-stretch">
                 <Image
                   src={block.cover}
                   alt={`${block.venue} journal cover`}
                   fill
-                  sizes="112px"
+                  sizes="(min-width: 640px) 9rem, 7rem"
                   className="object-cover"
                 />
               </div>
             )}
-            <div className="flex flex-col gap-2">
-              <p className="font-semibold">{block.venue}</p>
+            <div className="flex min-w-0 flex-col gap-2.5">
+              <p className="text-lg font-bold tracking-tight">{block.venue}</p>
               <span className="w-fit rounded-md border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-[11px] text-success">
                 {block.status}
               </span>
               {block.meta && <p className="text-sm text-muted-foreground">{block.meta}</p>}
-              <p className="text-pretty font-medium leading-relaxed">{block.paper}</p>
+              <p className="text-pretty text-base font-semibold leading-relaxed md:text-lg">{block.paper}</p>
               {block.author && (
                 <p className="text-sm">
                   <span className="font-semibold">Author:</span> {block.author}
