@@ -80,7 +80,9 @@ export function DetailPage({ item, next }) {
 
         <Reveal delay={220} className="mt-10">
           <div
-            className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-border bg-muted shadow-xl shadow-primary/5"
+            className={`relative aspect-[16/9] overflow-hidden rounded-3xl border border-border shadow-xl shadow-primary/5 ${
+              item.imageFit === 'contain' ? 'bg-white' : 'bg-muted'
+            }`}
           >
             <Image
               src={item.image}
@@ -88,7 +90,7 @@ export function DetailPage({ item, next }) {
               fill
               priority
               sizes="(min-width: 1024px) 56rem, 100vw"
-              className="object-cover"
+              className={item.imageFit === 'contain' ? 'object-contain p-2 md:p-4' : 'object-cover'}
             />
           </div>
         </Reveal>
@@ -139,7 +141,7 @@ export function DetailPage({ item, next }) {
         )}
 
         <Reveal className="mt-20">
-          <Gallery images={item.gallery} altPrefix={item.title} />
+          <Gallery images={item.gallery} altPrefix={item.title} fit={item.imageFit} />
         </Reveal>
 
         <Reveal className="mt-20">

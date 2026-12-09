@@ -3,8 +3,9 @@ import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import Image from '@/components/ui/image';
 
-export function Gallery({ images, altPrefix = 'Figure', title = 'Figures & documentation' }) {
+export function Gallery({ images, altPrefix = 'Figure', title = 'Figures & documentation', fit }) {
   const [active, setActive] = useState(null);
+  const contain = fit === 'contain';
 
   useEffect(() => {
     if (active === null) return;
@@ -57,16 +58,26 @@ export function Gallery({ images, altPrefix = 'Figure', title = 'Figures & docum
                     <li
                       key={`${rowIndex}-${src}-${i}`}
                       aria-hidden={duplicate}
-                      className="group relative h-44 w-64 shrink-0 overflow-hidden rounded-xl border border-border bg-muted md:h-52 md:w-80"
+                      className={`group relative shrink-0 overflow-hidden rounded-xl border border-border ${
+                        contain
+                          ? 'h-40 w-72 bg-white md:h-48 md:w-96'
+                          : 'h-44 w-64 bg-muted md:h-52 md:w-80'
+                      }`}
                     >
                       <Image
                         src={src}
                         alt={label(sourceIndex)}
                         fill
-                        sizes="(min-width: 768px) 20rem, 16rem"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        sizes="(min-width: 768px) 24rem, 18rem"
+                        className={
+                          contain
+                            ? 'object-contain p-1'
+                            : 'object-cover transition-transform duration-700 group-hover:scale-105'
+                        }
                       />
-                      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70" />
+                      {!contain && (
+                        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70" />
+                      )}
                       <span className="pointer-events-none absolute bottom-2 left-2 rounded-full border border-white/20 bg-black/35 px-2 py-0.5 font-mono text-[10px] text-white/80 backdrop-blur">
                         {String(sourceIndex + 1).padStart(2, '0')}
                       </span>

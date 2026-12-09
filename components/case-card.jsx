@@ -8,6 +8,7 @@ export function CaseCard({ item, priority, wide }) {
   const href = `/${item.kind}/${item.slug}`;
   const label = item.number ?? (item.kind === 'research' ? 'RESEARCH' : 'CASE STUDY');
   const tags = item.tags.slice(0, 4);
+  const contain = item.imageFit === 'contain';
 
   return (
     <SpotlightCard className="group h-full overflow-hidden">
@@ -17,7 +18,8 @@ export function CaseCard({ item, priority, wide }) {
       >
         <div
           className={cn(
-            'relative overflow-hidden border-b border-border bg-muted',
+            'relative overflow-hidden border-b border-border',
+            contain ? 'bg-white' : 'bg-muted',
             wide
               ? 'aspect-[16/10] xl:aspect-auto xl:min-h-[22rem] xl:border-b-0 xl:border-r'
               : 'aspect-[16/10]',
@@ -29,9 +31,14 @@ export function CaseCard({ item, priority, wide }) {
             fill
             priority={priority}
             sizes={wide ? '(min-width: 1024px) 30rem, 100vw' : '(min-width: 1024px) 36rem, (min-width: 768px) 50vw, 100vw'}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            className={cn(
+              'transition-transform duration-700 ease-out',
+              contain
+                ? 'object-contain p-2 md:p-4'
+                : 'object-cover group-hover:scale-[1.04]',
+            )}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
+          {!contain && <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />}
           <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
             <span className="max-w-[70%] truncate rounded-full border border-white/20 bg-black/35 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-white/90 backdrop-blur">
               {item.status}
