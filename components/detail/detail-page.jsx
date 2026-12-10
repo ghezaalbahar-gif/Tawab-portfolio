@@ -85,8 +85,8 @@ export function DetailPage({ item, next }) {
             }`}
           >
             <Image
-              src={item.image}
-              alt={item.imageAlt}
+              src={item.heroImage || item.image}
+              alt={item.heroImageAlt || item.imageAlt}
               fill
               priority
               sizes="(min-width: 1024px) 56rem, 100vw"

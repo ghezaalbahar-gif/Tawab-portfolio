@@ -2,6 +2,9 @@ import Image from '@/components/ui/image';
 import { ArrowUpRight } from 'lucide-react';
 import { SpotlightCard } from '@/components/spotlight-card';
 import { CountUp } from '@/components/count-up';
+import { contact } from '@/lib/profile';
+
+const researchGate = contact.links.find((link) => link.label === 'ResearchGate');
 
 function H({ children }) {
   return (
@@ -41,8 +44,11 @@ function Bullets({ items }) {
 function StatGrid({ items }) {
   return (
     <div className={`grid gap-3 ${items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-      {items.map((stat) => (
-        <SpotlightCard key={stat.label} className="flex flex-col gap-2 p-5">
+      {items.map((stat, i) => (
+        <SpotlightCard
+          key={stat.label}
+          className={`flex flex-col gap-2 p-5 ${items.length === 5 && i === items.length - 1 ? 'sm:col-span-2' : ''}`}
+        >
           <p className="text-2xl font-semibold tracking-tight text-success md:text-3xl">
             <CountUp value={stat.value} />
           </p>
@@ -214,48 +220,66 @@ export function DetailBlock({ block }) {
       return (
         <div>
           {block.title && <H>{block.title}</H>}
-          <SpotlightCard tilt={false} className="flex flex-col gap-5 p-6 sm:flex-row">
-            {block.cover && (
-              <div className="relative h-40 w-28 shrink-0 overflow-hidden rounded-lg border border-border bg-muted sm:h-auto sm:w-36 sm:self-stretch">
-                <Image
-                  src={block.cover}
-                  alt={`${block.venue} journal cover`}
-                  fill
-                  sizes="(min-width: 640px) 9rem, 7rem"
-                  className="object-cover"
-                />
+          <SpotlightCard tilt={false} className="p-5 sm:p-6">
+            <div className="flex gap-4 sm:gap-5">
+              {block.cover && (
+                <div className="w-20 shrink-0 self-start overflow-hidden rounded-lg border border-border bg-muted sm:w-24">
+                  <Image
+                    src={block.cover}
+                    alt={`${block.venue} journal cover`}
+                    className="block h-auto w-full"
+                  />
+                </div>
+              )}
+              <div className="flex min-w-0 flex-col gap-2">
+                <p className="text-lg font-bold tracking-tight sm:text-xl">{block.venue}</p>
+                <span className="w-fit rounded-full bg-success/10 px-3 py-1 text-sm font-medium text-success">
+                  {block.status}
+                </span>
+                {block.meta && <p className="text-sm leading-relaxed text-muted-foreground">{block.meta}</p>}
               </div>
-            )}
-            <div className="flex min-w-0 flex-col gap-2.5">
-              <p className="text-lg font-bold tracking-tight">{block.venue}</p>
-              <span className="w-fit rounded-md border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-[11px] text-success">
-                {block.status}
-              </span>
-              {block.meta && <p className="text-sm text-muted-foreground">{block.meta}</p>}
-              <p className="text-pretty text-base font-semibold leading-relaxed md:text-lg">{block.paper}</p>
+            </div>
+
+            <div className="mt-3 flex flex-col gap-3">
+              <p className="text-pretty text-lg font-bold leading-snug sm:text-xl">{block.paper}</p>
               {block.author && (
-                <p className="text-sm">
+                <p className="text-sm sm:text-base">
                   <span className="font-semibold">Author:</span> {block.author}
                 </p>
               )}
               {block.rows?.map((row) => (
-                <p key={row.label} className="text-sm">
+                <p key={row.label} className="text-sm sm:text-base">
                   <span className="font-semibold">{row.label}:</span>{' '}
                   {row.href ? (
                     <a
                       href={row.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-primary hover:underline"
+                      className="inline-flex items-center gap-1 text-foreground decoration-muted-foreground/50 underline-offset-4 hover:text-primary hover:underline"
                     >
-                      {row.value}
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      <span className="underline decoration-dotted underline-offset-4">{row.value}</span>
+                      <ArrowUpRight className="size-4" aria-hidden="true" />
                     </a>
                   ) : (
                     <span className="text-muted-foreground">{row.value}</span>
                   )}
                 </p>
               ))}
+              {block.footer !== false && (
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <p className="text-sm text-muted-foreground">Published research record and article details.</p>
+                  {researchGate && (
+                    <a
+                      href={researchGate.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      ResearchGate <span className="text-muted-foreground/70">+1</span>
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </SpotlightCard>
         </div>
@@ -267,7 +291,7 @@ export function DetailBlock({ block }) {
           {block.title && <H>{block.title}</H>}
           {block.items.map((subproject) => (
             <SpotlightCard key={subproject.label} tilt={false} className="overflow-hidden p-2">
-              <div className="relative aspect-[16/8] overflow-hidden rounded-xl bg-muted">
+              <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
                 <Image
                   src={subproject.image}
                   alt={subproject.label}

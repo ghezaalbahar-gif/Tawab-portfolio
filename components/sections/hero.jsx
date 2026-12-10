@@ -1,17 +1,11 @@
 import Image from '@/components/ui/image';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, Mail, MapPin } from 'lucide-react';
-import { contact, marquee, marquee2, profile, requestHref } from '@/lib/profile';
+import { ArrowRight, Download, MapPin } from 'lucide-react';
+import { marquee, marquee2, profile, requestHref } from '@/lib/profile';
 import { Reveal } from '@/components/reveal';
-import { Magnetic, Tilt } from '@/components/motion';
+import { Magnetic } from '@/components/motion';
 
-function LinkedInIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
-    </svg>
-  );
-}
+const heroTags = ['Renewable Energy Integration', 'Grid Stability', 'Energy Storage'];
 
 function Marquee({ items, reverse, duration }) {
   return (
@@ -35,8 +29,6 @@ function Marquee({ items, reverse, duration }) {
 }
 
 export function Hero() {
-  const linkedin = contact.links.find((l) => l.label === 'LinkedIn');
-
   return (
     <section id="top" className="relative overflow-hidden pt-28 md:pt-36">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
@@ -53,34 +45,39 @@ export function Hero() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
                 <span className="relative inline-flex size-2 rounded-full bg-success" />
               </span>
-              IEEE Access · First Author · 2026
+              IEEE &amp; Wiley Publications · 2026
             </span>
           </Reveal>
 
           <Reveal delay={80}>
             <p className="font-mono text-sm text-muted-foreground">
-              <span className="text-primary">~/</span>ahmad-tawab-faqiri
-              <span className="mx-2 text-border">—</span>
-              <span className="text-foreground/80">electrical and electronics engineer</span>
+              Kabul University · Electrical &amp; Electronics Engineering Graduate
             </p>
           </Reveal>
 
           <Reveal delay={140}>
             <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
-              Ahmad Tawab <span className="text-gradient">Faqiri</span>
+              <span className="block">Ahmad</span>
+              <span className="block">
+                Tawab <span className="text-gradient">Faqiri</span>
+              </span>
             </h1>
           </Reveal>
 
           <Reveal delay={200}>
-            <p className="flex flex-wrap gap-x-3 gap-y-1 text-lg font-medium text-foreground/90 md:text-xl">
-              {profile.headline.map((h, i) => (
-                <span key={h} className="flex items-center gap-3">
+            <p className="text-lg font-semibold text-foreground md:text-xl">Electrical &amp; Power Systems Engineer</p>
+          </Reveal>
+
+          <Reveal delay={220}>
+            <p className="flex flex-wrap gap-x-2.5 gap-y-1 text-sm font-medium text-muted-foreground md:text-base">
+              {heroTags.map((tag, i) => (
+                <span key={tag} className="flex items-center gap-2.5">
                   {i > 0 && (
-                    <span className="text-primary" aria-hidden="true">
+                    <span className="text-border" aria-hidden="true">
                       |
                     </span>
                   )}
-                  {h}
+                  {tag}
                 </span>
               ))}
             </p>
@@ -110,37 +107,16 @@ export function Hero() {
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             </Magnetic>
-            <a
-              href={linkedin.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <LinkedInIcon className="size-5" aria-hidden="true" />
-            </a>
-            <a
-              href={`mailto:${contact.emails[0]}`}
-              aria-label="Email"
-              className="flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <Mail className="size-5" aria-hidden="true" />
-            </a>
           </Reveal>
         </div>
 
         <Reveal delay={200} className="relative mx-auto w-full max-w-md">
           <div className="float-soft absolute -left-6 top-8 z-20 rounded-xl border border-border bg-card/90 px-4 py-3 shadow-xl backdrop-blur md:-left-10">
-            <p className="font-mono text-[10px] text-muted-foreground">$ whoami --role</p>
-            <p className="mt-1 font-mono text-xs text-success">
-              electrical.electronics.engineer
-              <span className="caret">_</span>
-            </p>
+            <p className="font-mono text-[10px] text-muted-foreground">$ impact — professional</p>
+            <p className="mt-1 font-mono text-xs text-success">2,200+ sites · 34 provinces · 10.4MW</p>
           </div>
 
-          <Tilt
-            className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border bg-muted shadow-2xl shadow-primary/10"
-          >
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border bg-muted shadow-2xl shadow-primary/10">
             <Image
               src={profile.photo}
               alt={profile.name}
@@ -148,23 +124,16 @@ export function Hero() {
               priority
               sizes="(min-width: 1024px) 28rem, 90vw"
               className="object-cover object-[center_18%]"
-              style={{
-                transform:
-                  'translate3d(calc(var(--shift-x, 0px) * 0.6), calc(var(--shift-y, 0px) * 0.6), 0) scale(1.05)',
-              }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6">
               <p className="font-semibold text-white">{profile.name}</p>
               <p className="mt-1 flex items-center gap-1.5 text-sm text-white/70">
                 <MapPin className="size-3.5" aria-hidden="true" />
-                {profile.location} · {profile.role}
+                {profile.location}
               </p>
             </div>
-            <div className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/35 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/85 backdrop-blur">
-              Kabul · Afghanistan
-            </div>
-          </Tilt>
+          </div>
 
           <div className="float-soft float-soft-delayed absolute -right-4 bottom-24 z-20 rounded-xl border border-border bg-card/90 px-4 py-3 shadow-xl backdrop-blur md:-right-8">
             <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Now</p>
