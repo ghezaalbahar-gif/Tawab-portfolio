@@ -90,7 +90,7 @@ export function DetailPage({ item, next }) {
               fill
               priority
               sizes="(min-width: 1024px) 56rem, 100vw"
-              className={item.imageFit === 'contain' ? 'object-contain p-2 md:p-4' : 'object-cover'}
+              className={item.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
             />
           </div>
         </Reveal>

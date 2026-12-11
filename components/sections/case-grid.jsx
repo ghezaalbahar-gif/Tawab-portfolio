@@ -20,7 +20,7 @@ export function Research() {
               <Reveal
                 key={item.slug}
                 delay={(i % 2) * 80}
-                className={featured ? 'xl:col-span-2' : ''}
+                className={featured ? 'md:col-span-2' : ''}
               >
                 <CaseCard item={item} priority={featured} wide={featured} />
               </Reveal>
@@ -48,7 +48,7 @@ export function Projects() {
               <Reveal
                 key={item.slug}
                 delay={(i % 2) * 80}
-                className={featured ? 'xl:col-span-2' : ''}
+                className={featured ? 'md:col-span-2' : ''}
               >
                 <CaseCard item={item} wide={featured} />
               </Reveal>

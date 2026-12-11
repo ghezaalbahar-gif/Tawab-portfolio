@@ -1,4 +1,4 @@
-import { Activity, BatteryCharging, GraduationCap, Layers, MapPin, Sun, Zap } from 'lucide-react';
+import { Activity, BatteryCharging, GraduationCap, Layers, Sun, Zap } from 'lucide-react';
 import Image from '@/components/ui/image';
 import { impact, profile, researchInterests } from '@/lib/profile';
 import { Reveal } from '@/components/reveal';
@@ -9,10 +9,15 @@ import { CountUp } from '@/components/count-up';
 const interestIcons = [Activity, Sun, BatteryCharging];
 
 const glance = [
-  { value: 'Top 5', label: 'Kabul University class' },
-  { value: 'IEEE', label: 'Access first author' },
-  { value: '250', label: 'Solar telecom sites' },
-  { value: '543', label: 'Distributed installations' },
+  {
+    value: 'Top 5',
+    label: 'Academic Achievement',
+    sub: 'Electrical & Electronics Engineering · Kabul University · Faculty of Engineering',
+  },
+  {
+    value: 'IEEE Member',
+    label: 'Active Research & Professional Engagement',
+  },
 ];
 
 const focus = ['Power systems', 'Renewables', 'Energy storage', 'Grid stability'];
@@ -63,9 +68,6 @@ export function About() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
                   <p className="text-sm font-medium text-white">{profile.name}</p>
-                  <span className="rounded-full border border-white/25 bg-black/30 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85 backdrop-blur">
-                    Kabul, Afghanistan
-                  </span>
                 </div>
               </div>
               <div className="relative border-b border-border bg-gradient-to-br from-primary/15 via-card to-card p-6">
@@ -78,17 +80,22 @@ export function About() {
                     <p className="text-sm font-semibold">{profile.role}</p>
                   </div>
                 </div>
-                <p className="mt-4 flex items-center gap-1.5 text-sm text-muted-foreground">
-                  <MapPin className="size-3.5" aria-hidden="true" />
-                  {profile.location}
-                </p>
               </div>
 
-              <div className="grid grid-cols-2 divide-x divide-y divide-border [&>*]:p-5">
-                {glance.map((item) => (
-                  <div key={item.label}>
-                    <p className="text-2xl font-semibold tracking-tight text-foreground">{item.value}</p>
-                    <p className="mt-1 text-xs leading-snug text-muted-foreground">{item.label}</p>
+              <div className="divide-y divide-border">
+                {glance.map((item, i) => (
+                  <div key={item.value} className="group relative overflow-hidden p-5">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="text-xl font-semibold tracking-tight text-foreground">{item.value}</p>
+                      <span className="font-mono text-[10px] tracking-widest text-muted-foreground/70">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm font-medium leading-snug text-foreground">{item.label}</p>
+                    {item.sub && (
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{item.sub}</p>
+                    )}
+                    <span className="mt-3 block h-px w-8 bg-primary/40 transition-all duration-500 group-hover:w-full" />
                   </div>
                 ))}
               </div>
@@ -125,7 +132,7 @@ export function About() {
                     {profile.bio[0]}
                   </p>
                   <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
-                    {['Kabul University', 'High-voltage infrastructure', 'IEEE PES', 'First-author research'].map((tag) => (
+                    {['Kabul University', 'High-voltage infrastructure', 'First-author research'].map((tag) => (
                       <span key={tag} className="rounded-md border border-border px-2.5 py-1 font-mono text-[10px] text-muted-foreground">
                         {tag}
                       </span>

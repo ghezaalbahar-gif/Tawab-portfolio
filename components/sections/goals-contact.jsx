@@ -10,7 +10,6 @@ const goalFocus = [
   'Renewable integration',
   'Smart grids',
   'Advanced storage',
-  'Grid-interactive DG',
 ];
 
 const goalChapters = [

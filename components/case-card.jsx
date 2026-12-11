@@ -14,14 +14,14 @@ export function CaseCard({ item, priority, wide }) {
     <SpotlightCard className="group h-full overflow-hidden">
       <Link
         to={href}
-        className={cn('flex h-full flex-col', wide && 'xl:grid xl:grid-cols-[1.02fr_1fr]')}
+        className={cn('flex h-full flex-col', wide && 'md:grid md:grid-cols-[1.02fr_1fr]')}
       >
         <div
           className={cn(
             'relative overflow-hidden border-b border-border',
             contain ? 'bg-white' : 'bg-muted',
             wide
-              ? 'aspect-[16/10] xl:aspect-auto xl:min-h-[22rem] xl:border-b-0 xl:border-r'
+              ? 'aspect-[16/10] md:aspect-auto md:min-h-[22rem] md:border-b-0 md:border-r'
               : 'aspect-[16/10]',
           )}
         >
@@ -49,7 +49,7 @@ export function CaseCard({ item, priority, wide }) {
           </div>
         </div>
 
-        <div className={cn('flex flex-1 flex-col gap-3 p-5', wide && 'xl:p-6')}>
+        <div className={cn('flex flex-1 flex-col gap-3 p-5', wide && 'md:p-6')}>
           <p className="line-clamp-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
             {item.venue}
           </p>
@@ -58,7 +58,7 @@ export function CaseCard({ item, priority, wide }) {
             className={cn(
               'text-pretty font-semibold leading-snug',
               wide
-                ? 'line-clamp-2 min-h-[3.35rem] text-lg xl:min-h-0 xl:line-clamp-3 xl:text-xl 2xl:text-2xl'
+                ? 'line-clamp-2 min-h-[3.35rem] text-lg md:min-h-0 md:line-clamp-3 md:text-xl 2xl:text-2xl'
                 : 'line-clamp-2 min-h-[3.35rem] text-lg',
             )}
           >

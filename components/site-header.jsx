@@ -93,7 +93,7 @@ export function SiteHeader() {
           <a
             href={cvHref}
             {...(profile.cvFile ? { download: true } : {})}
-            className="hidden items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 sm:flex"
+            className="hidden items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 lg:flex"
           >
             Download CV
             <ArrowUpRight className="size-3.5" aria-hidden="true" />

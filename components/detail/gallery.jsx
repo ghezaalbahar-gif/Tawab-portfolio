@@ -60,18 +60,18 @@ export function Gallery({ images, altPrefix = 'Figure', title = 'Figures & docum
                       aria-hidden={duplicate}
                       className={`group relative shrink-0 overflow-hidden rounded-xl border border-border ${
                         contain
-                          ? 'h-40 w-72 bg-white md:h-48 md:w-96'
+                          ? 'h-40 bg-white md:h-48'
                           : 'h-44 w-64 bg-muted md:h-52 md:w-80'
                       }`}
                     >
                       <Image
                         src={src}
                         alt={label(sourceIndex)}
-                        fill
+                        fill={!contain}
                         sizes="(min-width: 768px) 24rem, 18rem"
                         className={
                           contain
-                            ? 'object-contain p-1'
+                            ? 'block h-40 w-auto max-w-none object-contain md:h-48'
                             : 'object-cover transition-transform duration-700 group-hover:scale-105'
                         }
                       />

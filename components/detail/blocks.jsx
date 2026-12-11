@@ -8,9 +8,9 @@ const researchGate = contact.links.find((link) => link.label === 'ResearchGate')
 
 function H({ children }) {
   return (
-    <h2 className="mb-5 flex items-center gap-3 text-balance text-2xl font-semibold tracking-tight md:text-3xl">
-      <span aria-hidden="true" className="h-6 w-1 shrink-0 rounded-full bg-primary" />
-      {children}
+    <h2 className="mb-5 flex items-start gap-3 text-balance text-2xl font-semibold tracking-tight md:text-3xl">
+      <span aria-hidden="true" className="mt-1 h-6 w-1 shrink-0 rounded-full bg-primary" />
+      <span>{children}</span>
     </h2>
   );
 }
@@ -223,11 +223,11 @@ export function DetailBlock({ block }) {
           <SpotlightCard tilt={false} className="p-5 sm:p-6">
             <div className="flex gap-4 sm:gap-5">
               {block.cover && (
-                <div className="w-20 shrink-0 self-start overflow-hidden rounded-lg border border-border bg-muted sm:w-24">
+                <div className="w-28 shrink-0 self-stretch overflow-hidden rounded-lg border border-border bg-muted sm:w-24 sm:self-start">
                   <Image
                     src={block.cover}
                     alt={`${block.venue} journal cover`}
-                    className="block h-auto w-full"
+                    className="block h-full w-full object-cover object-top sm:h-auto sm:object-contain"
                   />
                 </div>
               )}
