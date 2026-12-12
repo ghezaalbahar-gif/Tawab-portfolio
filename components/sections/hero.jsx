@@ -1,6 +1,6 @@
 import Image from '@/components/ui/image';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, MapPin } from 'lucide-react';
+import { ArrowRight, Mail, MapPin } from 'lucide-react';
 import { marquee, marquee2, profile, requestHref } from '@/lib/profile';
 import { Reveal } from '@/components/reveal';
 import { Magnetic } from '@/components/motion';
@@ -94,8 +94,8 @@ export function Hero() {
                 {...(profile.cvFile ? { download: true } : {})}
                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_8px_30px_-6px] shadow-primary/50 transition-transform hover:-translate-y-0.5"
               >
-                <Download className="size-4" aria-hidden="true" />
-                Download CV
+                <Mail className="size-4" aria-hidden="true" />
+                Request CV
               </a>
             </Magnetic>
             <Magnetic strength={6}>

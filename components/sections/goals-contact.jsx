@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Globe2, GraduationCap, Mail, MapPin, Target } from 'lucide-react';
+import { ArrowUpRight, Globe2, GraduationCap, Mail, MapPin, Target } from 'lucide-react';
 import { contact, goals, profile, requestHref } from '@/lib/profile';
 import { Reveal } from '@/components/reveal';
 import { SectionHeading } from '@/components/section-heading';
@@ -137,8 +137,8 @@ export function Contact() {
                       {...(profile.cvFile ? { download: true } : {})}
                       className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-transform hover:-translate-y-0.5"
                     >
-                      <Download className="size-4" aria-hidden="true" />
-                      Download CV
+                      <Mail className="size-4" aria-hidden="true" />
+                      Request CV
                     </a>
                   </Magnetic>
                   <a
