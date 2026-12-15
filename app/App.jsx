@@ -10,14 +10,23 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+
   useEffect(() => {
     if (hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView()
-    } else {
-      window.scrollTo(0, 0)
+      const id = decodeURIComponent(hash.slice(1))
+      const target = document.getElementById(id)
+      if (target) {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+      }
+      return
     }
-  }, [pathname, hash])
+
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash, key])
+
   return null
 }
 

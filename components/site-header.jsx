@@ -20,24 +20,45 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+
+  useEffect(() => {
     if (pathname !== '/') {
       setActive(null);
-      return;
+      return undefined;
     }
     const ids = nav.map((n) => n.href.replace('/#', ''));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    );
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    const updateActive = () => {
+      const marker = window.scrollY + 96 + window.innerHeight * 0.25;
+      let current = null;
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) current = id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = ids[ids.length - 1];
+      }
+      setActive((prev) => (prev === current ? prev : current));
+    };
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
   }, [pathname]);
 
   const cvHref = profile.cvFile ?? requestHref('CV request — Ahmad Tawab Faqiri');
@@ -71,6 +92,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 to={item.href}
+                aria-current={isActive ? 'location' : undefined}
                 className={cn(
                   'relative text-sm transition-colors hover:text-foreground',
                   isActive ? 'text-foreground' : 'text-muted-foreground',
@@ -114,17 +136,24 @@ export function SiteHeader() {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border px-5 pb-6 pt-2 lg:hidden">
           <ul className="flex flex-col">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  to={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block border-b border-border py-3 text-base text-muted-foreground hover:text-foreground"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+            {nav.map((item) => {
+              const isActive = active === item.href.replace('/#', '');
+              return (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={cn(
+                      'block border-b border-border py-3 text-base transition-colors',
+                      isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <a
             href={cvHref}
