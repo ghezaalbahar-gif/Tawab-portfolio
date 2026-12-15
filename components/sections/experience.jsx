@@ -50,8 +50,8 @@ const skillVisuals = [
 
 function SkillChip({ children, dot, accent = '' }) {
   return (
-    <li
-      className={`group/chip relative flex items-center gap-1.5 overflow-hidden rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-card hover:text-foreground hover:shadow-[0_8px_18px_-12px_rgba(15,23,42,0.55)] ${accent}`}
+    <span
+      className={`group/chip relative inline-flex items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-full border border-border bg-background/60 px-2.5 py-1 text-xs text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-card hover:text-foreground hover:shadow-[0_8px_18px_-12px_rgba(15,23,42,0.55)] ${accent}`}
     >
       <span
         aria-hidden="true"
@@ -62,7 +62,37 @@ function SkillChip({ children, dot, accent = '' }) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-[150%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-foreground/10 to-transparent transition-transform duration-700 ease-out group-hover/chip:translate-x-[350%]"
       />
-    </li>
+    </span>
+  );
+}
+
+function SkillLoop({ items, dot, accent = '', reverse = false }) {
+  // Repeat short lists so one half of the track is always wider than the card.
+  const copies = Math.max(1, Math.ceil(10 / items.length));
+  const half = Array.from({ length: copies }, () => items).flat();
+  const sequence = [...half, ...half];
+  const duration = `${Math.max(20, Math.round(half.length * 2.6))}s`;
+
+  return (
+    <div
+      className="marquee marquee-mask marquee-loop -mx-6 overflow-hidden"
+      style={{ '--duration': duration }}
+    >
+      <ul className={`marquee-track flex w-max py-1 ${reverse ? 'marquee-reverse' : ''}`}>
+        {sequence.map((item, i) => (
+          <li
+            key={`${item}-${i}`}
+            aria-hidden={i >= items.length}
+            data-marquee-copy={i >= half.length ? 'true' : undefined}
+            className="shrink-0 pr-1.5"
+          >
+            <SkillChip dot={dot} accent={accent}>
+              {item}
+            </SkillChip>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -147,12 +177,12 @@ export function Skills() {
           </span>
         </Reveal>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {skills.map((group, i) => {
             const visual = skillVisuals[i];
             const Icon = visual.icon;
             return (
-              <Reveal key={group.title} delay={(i % 3) * 70}>
+              <Reveal key={group.title} delay={(i % 3) * 70} className="min-w-0">
                 <SpotlightCard className="group relative flex h-full flex-col overflow-hidden p-6">
                   <span className="absolute right-5 top-5 font-mono text-4xl font-semibold text-foreground/[0.06]">
                     0{i + 1}
@@ -162,13 +192,14 @@ export function Skills() {
                   </span>
                   <h3 className="mt-5 pr-10 text-lg font-semibold leading-snug">{group.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{visual.blurb}</p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5">
-                    {group.items.map((skill) => (
-                      <SkillChip key={skill} dot={visual.dot} accent={visual.chip}>
-                        {skill}
-                      </SkillChip>
-                    ))}
-                  </ul>
+                  <div className="mt-4">
+                    <SkillLoop
+                      items={group.items}
+                      dot={visual.dot}
+                      accent={visual.chip}
+                      reverse={i % 2 === 1}
+                    />
+                  </div>
                   <div aria-hidden="true" className="mt-auto pt-6">
                     <span
                       className={`block h-px w-10 bg-gradient-to-r ${visual.line} to-transparent transition-all duration-500 group-hover:w-full`}
@@ -179,7 +210,7 @@ export function Skills() {
             );
           })}
 
-          <Reveal delay={140}>
+          <Reveal delay={140} className="min-w-0">
             <SpotlightCard className="group relative flex h-full flex-col overflow-hidden bg-gradient-to-br from-primary/12 via-card to-card p-6">
               <span className="absolute right-5 top-5 font-mono text-4xl font-semibold text-foreground/[0.06]">
                 06
@@ -201,27 +232,24 @@ export function Skills() {
               <div className="mt-4 flex flex-col gap-3">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-primary">Advanced</p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {software.advanced.map((tool) => (
-                      <SkillChip key={tool} dot="bg-primary" accent="hover:border-primary/40 hover:bg-primary/[0.06]">
-                        {tool}
-                      </SkillChip>
-                    ))}
-                  </ul>
+                  <div className="mt-2">
+                    <SkillLoop
+                      items={software.advanced}
+                      dot="bg-primary"
+                      accent="hover:border-primary/40 hover:bg-primary/[0.06]"
+                    />
+                  </div>
                 </div>
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Intermediate</p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {software.intermediate.map((tool) => (
-                      <SkillChip
-                        key={tool}
-                        dot="bg-muted-foreground/50"
-                        accent="hover:border-foreground/20 hover:bg-muted/60"
-                      >
-                        {tool}
-                      </SkillChip>
-                    ))}
-                  </ul>
+                  <div className="mt-2">
+                    <SkillLoop
+                      items={software.intermediate}
+                      dot="bg-muted-foreground/50"
+                      accent="hover:border-foreground/20 hover:bg-muted/60"
+                      reverse
+                    />
+                  </div>
                 </div>
               </div>
 
