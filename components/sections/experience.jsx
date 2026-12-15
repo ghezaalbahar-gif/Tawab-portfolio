@@ -71,7 +71,7 @@ function SkillLoop({ items, dot, accent = '', reverse = false }) {
   const copies = Math.max(1, Math.ceil(10 / items.length));
   const half = Array.from({ length: copies }, () => items).flat();
   const sequence = [...half, ...half];
-  const duration = `${Math.max(20, Math.round(half.length * 2.6))}s`;
+  const duration = `${Math.max(45, Math.round(half.length * 5))}s`;
 
   return (
     <div
@@ -192,13 +192,20 @@ export function Skills() {
                   </span>
                   <h3 className="mt-5 pr-10 text-lg font-semibold leading-snug">{group.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{visual.blurb}</p>
-                  <div className="mt-4">
-                    <SkillLoop
-                      items={group.items}
-                      dot={visual.dot}
-                      accent={visual.chip}
-                      reverse={i % 2 === 1}
-                    />
+                  <div className="mt-4 flex flex-col gap-1">
+                    {[0, 1].map((row) => {
+                      const rowItems = group.items.filter((_, j) => j % 2 === row);
+                      if (rowItems.length === 0) return null;
+                      return (
+                        <SkillLoop
+                          key={row}
+                          items={rowItems}
+                          dot={visual.dot}
+                          accent={visual.chip}
+                          reverse={row === 1}
+                        />
+                      );
+                    })}
                   </div>
                   <div aria-hidden="true" className="mt-auto pt-6">
                     <span
